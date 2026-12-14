@@ -4,7 +4,11 @@
 
 Conditional prototype only, pending owner approval. Earlier exploratory sample of 50 averaged about 248 lifetime views, below the owner's 500 target. Sampling and product age limit interpretation. Lifetime views cannot establish monthly searches or sales. No new automated Etsy analysis. No verified evidence yet for purchase intent at the proposed USD 12.99.
 
-Owner can manually compare annual budget planner spreadsheet, annual paycheck budget spreadsheet and biweekly budget planner google sheets over the same 30 days in Marketplace Insights. Record the date and owner's qualitative assessment, not raw third-party content. Check whether annual planning or payday coverage is the stronger concern. Low supply alone cannot establish demand. If inconclusive, defer a full build or explicitly accept the uncertainty for a small prototype.
+Coordinator decision • 14 December 2026. Test a narrow prototype at a proposed USD 12.99. Public search snapshots show comparable asking prices and buyer interest in the category, but do not establish exact search volume, conversion or willingness to pay. The earlier 9,655 matches were supply. Do not treat them as searches. No owner screenshots or manual keyword research required.
+
+- [Annual paycheck comparison](https://www.etsy.com/market/yearly_budget_spreadsheet_template) showed USD 12.78 in an indexed snapshot. [Affordability planner](https://www.etsy.com/listing/4554550243/) offered a similar feature at USD 12.99. Differentiate through clarity and reliable updates.
+- [Annual tracker buyer feedback](https://www.etsy.com/listing/1888608136/) suggests that guided examples reduce initial confusion. Prioritize one daily entry point, optional advanced controls and a short first-use video. Recheck with actual novice trials.
+- After owner publication, compare search visits, orders, conversion, support problems and buyer feedback over like periods. If reach is weak review query fit and thumbnail, if qualified visits fail to convert review value proof and price. Change one variable at a time.
 
 ## Buyer problem
 

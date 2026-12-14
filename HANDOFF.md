@@ -4,7 +4,7 @@ Start at [START-HERE.md](START-HERE.md). [CURRENT-TASK.md](CURRENT-TASK.md) owns
 
 ## P01 research
 
-Coordinator reviewed three independent assignments covering licensed reuse, buyer needs and QA. See CURRENT-TASK.md and LESSONS.md. Both code candidates remain unexecuted. Buyer demand unresolved. No product or marketplace writes. Base ee52ec14ac08bb1b0cf1d11af7e282a8aa3f124a.
+Coordinator reviewed three independent assignments covering licensed reuse, buyer needs and QA. See CURRENT-TASK.md and LESSONS.md. Both code candidates remain unexecuted. Category evidence reviewed. Exact demand unresolved. No research delegated to the owner. No product or marketplace writes. Base ee52ec14ac08bb1b0cf1d11af7e282a8aa3f124a.
 
 ## Codex evidence
 

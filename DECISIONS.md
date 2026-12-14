@@ -7,3 +7,5 @@
 Append dated owner decisions with scope and evidence here. Reflect approvals in [CHECKPOINT.json](CHECKPOINT.json) in the same change. Never store private links or credentials.
 
 - 2026-12-14 — Owner requested one coordinating chat, delegated tasks, ongoing learning and research kickoff. No product approval implied.
+
+- 2026-12-14 — Coordinator owns market and review research within policy. No manual seller research prerequisite. Product approval remains separate.
