@@ -1,11 +1,11 @@
 # Verification handoff • 2026-12-14
 
-Start at [START-HERE.md](START-HERE.md). [CURRENT-TASK.md](CURRENT-TASK.md) owns the next step. Review setup/p00-1 against main at 9dc1d8772ad6001343df10ee5d0ab64e0e4452d9. Only continuity documents and routing metadata changed.
+Start at [START-HERE.md](START-HERE.md). [CURRENT-TASK.md](CURRENT-TASK.md) owns the next step. Owner accepted P00.1 infrastructure only on 2026-12-14. PR #1 merged into main at b37f4cdfe2972efba68c9531deae36d9e6d74ddf. Its tree matched the approved HEAD. No GitHub statuses or PR/push workflows were listed. All product gates remain pending.
 
 ## Codex evidence
 
 - P00 at the base commit verified clean checkout, eight readable skills, local licenses and two simultaneous read-only workers. Recheck only affected paths when the baseline changes.
-- P00.1 corrects P00's discovery conclusion. Isolated Codex CLI 0.172.0-alpha.2 app-server `skills/list` with forceReload found 8 enabled repo skills at the checkout root, zero from its parent. The separate cloud (47) and executor (0) catalogs listed no project skills. Neither catalog measures repo discovery. Model auto-selection and a live explicit skill turn were untested. Direct Markdown routing works without either.
+- P00.1 corrects P00's discovery conclusion. Isolated Codex CLI 0.172.0-alpha.2 app-server `skills/list` with forceReload found 8 enabled repo skills at the checkout root, zero from its parent. The separate cloud (47) and executor (0) catalogs listed no project skills. Neither catalog measures repo discovery. Model auto-selection and a live explicit skill turn were untested. The explicit `$reuse-first` repository fallback resolved the indexed name, matched frontmatter and loaded the reuse instructions.
 - Official Codex [list schema](https://github.com/openai/codex/blob/main/codex-rs/app-server-protocol/schema/json/v2/SkillsListParams.json), [explicit input schema](https://github.com/openai/codex/blob/main/codex-rs/app-server-protocol/schema/json/v2/TurnStartParams.json) and [skill guidance](https://github.com/openai/codex/blob/main/codex-rs/skills/src/assets/samples/skill-creator/SKILL.md) were accessible. The developer site returned HTTP 403.
 - Offline guard passed 3 tests. The command `python3 checks/draft_guard.py` covers draft eligibility only. Three JSON files, eight routes, local links and pending approval states passed validation. For routing, resolve each index value using [AGENTS.md](AGENTS.md), check the metadata name and compare the set to the eight skill directories.
 - GitHub main ref read succeeded. Sheets ranges, Drive metadata and Etsy shop tools were listed only. No Codex Google access test or Etsy operation. Written Etsy authorization remains unverified.

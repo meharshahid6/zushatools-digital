@@ -1,6 +1,11 @@
 {
   "phase": "P00.1",
-  "infrastructureAcceptance": null,
+  "infrastructureAcceptance": {
+    "status": "accepted",
+    "date": "2026-12-14",
+    "scope": "P00.1 infrastructure only",
+    "approvedHead": "d93d0d9b16d1a1b795cf977a21ef5357ed66bd47"
+  },
   "product": "001",
   "ownerApprovals": {
     "1": null,
