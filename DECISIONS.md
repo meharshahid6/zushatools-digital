@@ -5,3 +5,7 @@
 - 2026-12-14 — Owner explicitly approved P00.1 infrastructure only and authorized merging PR #1 at d93d0d9b16d1a1b795cf977a21ef5357ed66bd47. All three product gates remain pending.
 
 Append dated owner decisions with scope and evidence here. Reflect approvals in [CHECKPOINT.json](CHECKPOINT.json) in the same change. Never store private links or credentials.
+
+- 2026-12-14 — Owner requested one coordinating chat, delegated tasks, ongoing learning and research kickoff. No product approval implied.
+
+- 2026-12-14 — Coordinator owns market and review research within policy. No manual seller research prerequisite. Product approval remains separate.
