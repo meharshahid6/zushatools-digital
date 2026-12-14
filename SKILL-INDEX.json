@@ -1,0 +1,10 @@
+{
+  "source-change": "reuse-first",
+  "authorized-delegation": "parallel-work",
+  "formula-regression": "formula-tests",
+  "failure-investigation": "diagnose",
+  "prototype-review": "ux-review",
+  "release-evidence": "release-check",
+  "sheets-recalculation": "sheets-qa",
+  "drive-copy-isolation": "drive-delivery"
+}
