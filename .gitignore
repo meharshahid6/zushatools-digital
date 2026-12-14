@@ -1,0 +1,10 @@
+.env*
+*.pem
+*.key
+*credentials*.json
+*token*.json
+client_secret*
+secrets/
+private/
+__pycache__/
+.venv/
