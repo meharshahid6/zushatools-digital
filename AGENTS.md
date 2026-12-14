@@ -29,3 +29,11 @@ Start with a path-limited Git diff against the last verified revision. Reuse unc
 ## Approval record
 
 [CHECKPOINT.json](CHECKPOINT.json) tracks the active product and approvals. Null, missing, stale, conflicting or out-of-scope entries block the affected step. Require explicit owner approval with date, scope and matching [DECISIONS.md](DECISIONS.md) entry for every applicable gate in order. Infrastructure acceptance is separate. On product change preserve prior evidence and reset product gates. Owner alone publishes.
+
+## Learn during each authorized task
+
+Read relevant entries in [LESSONS.md](LESSONS.md) before changing a component. The coordinator owns shared edits. Give workers independent paths and acceptance criteria. QA should derive expected results independently. Review evidence before integrating.
+
+When a failure appears, deduplicate by symptom and cause, reproduce with synthetic inputs, and record the expected and observed values. Distinguish hypotheses from verified defects. Within approved scope, extend an existing test to fail before the fix, apply the smallest compatible patch, rerun affected tests plus python3 checks/draft_guard.py and record evidence. For manual-only cases keep a reproducible checklist. Promote recurring fixes to the relevant shared skill only after review. Avoid private data. Do not weaken gates, overwrite owner decisions, merge automatically or schedule paid jobs.
+
+Report to owner in Roman Urdu with completed work, evidence, blockers and one next decision. Update GitHub handoff so the owner does not need to relay agent outputs.

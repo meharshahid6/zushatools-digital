@@ -1,6 +1,8 @@
 # 001 • Annual Budget Planner Spreadsheet
 Checkpoint 1 proposal • 14 December 2026 • Awaiting owner decision
 
+See [P01 evidence and licensed options](RESEARCH.md). Proposed scope only.
+
 ## Research decision
 
 Conditional pilot. Past exploratory results did not meet the owner's 500 average lifetime views target. Results were skewed toward established items and are not a sales forecast. Demand for the exact phrase is unverified. No new automated Etsy analysis. For a manual comparison the owner can review “annual budget planner spreadsheet”, “annual paycheck budget spreadsheet” and “biweekly budget planner google sheets” in Marketplace Insights. Record the owner's positioning decision and date. Treat low competition alone as inconclusive. If evidence remains weak, defer full production or approve only a limited prototype.
@@ -19,7 +21,7 @@ Help a beginner answer “What can I spend before payday, and how will that affe
 
 ## Calculation contract
 
-Closing cash equals opening cash plus posted income less posted spending. Matched transfers between included accounts net to zero. For the current pay window subtract unpaid bills due before payday including overdue bills, remaining essentials, reserved savings and buffer from current available cash. Never reserve a paid amount twice. Exclude future income. Show a negative result as a shortfall. Missing or past payday requires input, with no daily allowance until corrected. Same-day obligations appear separately with a warning about deposit timing. Use one currency per copy. Annual totals include exactly twelve months from the selected start.
+Closing cash equals opening cash plus posted income less posted spending. Matched transfers between included accounts net to zero. For the current pay window subtract unpaid bills with a planned debit or due date before payday (use the earlier date) including overdue bills, remaining essentials, reserved savings and buffer from current available cash. Never reserve a paid amount twice. Exclude future income. Show a negative result as a shortfall. Missing or past payday requires input, with no daily allowance until corrected. Same-day obligations appear separately with a warning about deposit timing. Use one currency per copy. Annual totals include exactly twelve months from the selected start.
 
 ## Acceptance before delivery
 
@@ -27,6 +29,12 @@ Closing cash equals opening cash plus posted income less posted spending. Matche
 - Check partial payments, transfer neutrality, duplicate warnings, insufficient cash, blank data, zero, invalid dates, leap day, year rollover, end-of-month recurrence and three-paycheck months. Reconcile chart totals independently.
 - Test actual buyer copies in Google Sheets for US and UK dates, currency, mobile input, protected formulas, access, 5000 transactions and a new year without losing prior data. Time a novice setup. Identify untested scenarios explicitly.
 - Deliver editable master, clean and demo versions, PDF, video, troubleshooting and tested copy links. No personal data. Prepare English listing with actual screenshots, 13 relevant tags, accurate limitations, AI disclosure where applicable and original design evidence. Follow POLICY.md.
+
+## Additional acceptance cases from QA review
+
+- QA-002. If payday equals today and income has not posted, leave daily allowance blank. Show same-day commitments and the potential gap of 100 for 300 cash against 400 due today. No projected salary in cash.
+- QA-003. Repeat the same 100 payment with identical transaction ID. Count it once, flag the duplicate, and verify cash 2400, bills 800 and remaining 600. Equal amounts with distinct IDs are not automatically rejected.
+- For a bill due Friday but scheduled to debit Tuesday before Wednesday payday, reserve once in the current period. With no scheduled date, use the due date.
 
 ## Owner gates
 
