@@ -10,7 +10,7 @@
   "ownerApprovals": {
     "1": {
       "date": "2026-12-15",
-      "scope": "001 full working planner, UX fixes, delivery materials, SEO and draft preparation",
+      "scope": "001 full working planner, UX fixes, delivery materials and offline SEO only. Fresh permission required for any Etsy draft action.",
       "status": "accepted"
     },
     "2": null,

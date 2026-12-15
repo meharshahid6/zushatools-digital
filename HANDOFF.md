@@ -1,3 +1,7 @@
+# 15 December 2026 • Version 2 audit
+
+Use the product branch until merged. See [audit](products/001-annual-budget/AUDIT.md) for defects and assigned roles. Do not treat earlier "working" as release clearance. Google Sheets first. No Excel claim. No external demos or shop actions. The instructions below are history.
+
 # 15 December 2026 • Annual Budget Planner
 
 The owner approved full build for 001. The coordinator and specialist agents produced working files, checked Sheets import and prepared an offline draft. No public links or publication. Check CURRENT-TASK.md and CHECKPOINT.json. Independent UX and release acceptance pending. No secrets in Git.

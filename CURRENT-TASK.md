@@ -1,3 +1,3 @@
-# 001 • Working build ready for owner review
+# Product 001 • Version 2 planning
 
-Review the private buyer ZIP, PDF and seller pack. No Etsy listing was created. The authorized draft request was rejected for missing MCP Bearer authentication. Neither Etsy OAuth nor client settings supply that missing credential. The current upload adapter requires public URLs. Keep buyer files private and use a supported private upload route. Do not publish. See [QA results](products/001-annual-budget/QA.md).
+Phase 01 audit recorded in [AUDIT.md](products/001-annual-budget/AUDIT.md). Existing buyer package on hold. Next step is a light-theme UX preview for owner review. Retain originals. Keep the annual planning focus. No product edits in this audit. Do not touch Etsy drafts without fresh explicit permission. No Facebook activity. Owner gates 2 and 3 are pending.

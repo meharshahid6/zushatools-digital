@@ -11,3 +11,5 @@ Append dated owner decisions with scope and evidence here. Reflect approvals in 
 - 2026-12-14 — Coordinator owns market and review research within policy. No manual seller research prerequisite. Product approval remains separate.
 
 - 2026-12-15 — Owner approved product 001 build, requesting a full working tool instead of a limited prototype, buyer guides and listing preparation through Etsy draft only. Deliver privately by ZIP and PDF. No public Google sharing. Checkpoints 2 and 3 are not signed off. Owner alone publishes.
+
+- 2026-12-15 — Owner delegated platform selection and authorized staged audit and GitHub issue tracking. New restriction supersedes prior draft direction. Do not create, edit or submit an Etsy draft without fresh explicit owner permission. Publication stays owner-only. No Facebook action authorized by this record.
