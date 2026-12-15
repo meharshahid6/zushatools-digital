@@ -27,3 +27,7 @@ Fresh full Demo.xlsx native import, connector writes and reads, no manual UI cla
 - Original dates and F22 numeric 1000 give Restore formula and unavailable estimates.
 - Restore formulas, add row 13 Food expense 50 on 15 Jan. 2450 balance, 900 bills, 550 left, 36.66 daily. Clear row inputs to restore 2500/900/600/40.
 - Owner only. Seven warning-only ranges added after import via connector on this private demo only. Do not claim equivalent protection on buyer imports. Guard covers tested bill edits, not every possible modification. Manual UI, device, formula recovery and buyer path still pending. Keep issues open.
+
+## Owner review • 2026-12-15
+Fresh private blank import via Drive, GBP label, July 2027 to June 2028. 500 opening + 1000 income less 50 on leap day = 1450. Later 100 expense stayed Future until June 30. July 1 2028 flagged Outside year and blocked estimates. Removing that row produced 1350 and Due today. Reset inputs, verified blank state. Six date inputs retained date rules. Added seven warning ranges to blank native QA copy only after import. Both copies verified unshared. Demo baseline rechecked. Four guide pages visually reviewed. Review archive entries checked byte-for-byte against local build. 24 structural tests and 3 draft checks passed.
+Browser sign-in declined. No visual picker or warning verdict. Buyer imports cannot assume native QA warnings. Owner review ZIP only, no release clearance.

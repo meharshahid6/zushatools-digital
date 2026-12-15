@@ -1,3 +1,6 @@
+## 2026-12-15 • Owner review build
+Blank and demo verified through Drive. See CURRENT-TASK.md. No browser login requested going forward. Historical entries follow.
+
 # 2026-12-15 • Native bill regressions
 
 Use product branch. See CURRENT-TASK.md. Private Google demo restored to synthetic baseline after testing. Seven warning ranges were applied only to the owner QA copy. No owner-proof lock. No release approval. Prior history follows.
