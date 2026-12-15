@@ -1,0 +1,20 @@
+01.jpg
+Annual Budget Planner for Google Sheets showing the sample dashboard. Track twelve months from any starting month in USD or GBP.
+
+02.jpg
+Dashboard preview with example cash, unpaid bills, savings, essentials and a buffer. The remaining amount is divided across the days until payday.
+
+03.jpg
+Start Here tab with sample dates and opening cash. Mint input cells sit beside a short explanation for each setting.
+
+04.jpg
+Example bill tracker showing rent partly paid, electricity paid and insurance due later. Separate columns show due date, debit date and outstanding amount.
+
+05.jpg
+Transaction journal with sample pay, groceries, rent payment and savings transfer. Entry ID and status columns support duplicate checks.
+
+06.jpg
+A twelve-month plan compares entered targets with actual income, spending and cash balance. Future months are blank in the example.
+
+07.jpg
+Setup instructions for unzipping the download, reading the PDF, opening the demo and saving the blank workbook as a Google Sheet. A Google account is required.

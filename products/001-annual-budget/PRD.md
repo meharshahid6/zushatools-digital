@@ -43,3 +43,6 @@ Show only Start Here, Dashboard, Transactions and Plan in default navigation. Ma
 ## Owner gates
 
 1. Research and scope pending. 2. Working prototype and usability pending. 3. Complete tested delivery and draft pending. No buyer product has been built.
+
+## Working release notes • 2026-12-15
+The initial proposal above is historical. See QA.md for as-built scope and limits. User requested the full working tool and ZIP/PDF delivery. The four visible tabs are Start Here, Dashboard, Transactions and Plan. Bills through payday are included conservatively. A same-day payday shows Due today. The owner has not yet reviewed the working edition.

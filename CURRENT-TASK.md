@@ -1,3 +1,1 @@
-# P01 • Research and scope review
-
-Read [research](products/001-annual-budget/RESEARCH.md) and [PRD](products/001-annual-budget/PRD.md). Research belongs to the coordinator. The owner decides only whether to approve the narrow prototype under demand uncertainty. No build or external actions approved. Record dated approval separately before implementation.
+Product 001 • V2.3 workbook source and owner ZIP delivered. Read products/001-annual-budget/V2-QA.md before listing claims. Next stage after source review is mockups and video. No Etsy draft, public sharing or release approval. Native Excel desktop and mobile UI checks remain open.

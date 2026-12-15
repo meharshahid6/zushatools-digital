@@ -1,10 +1,32 @@
+## 2026-12-15 • V2.3
+Old private Google links updated in place after backup. Never use owner-entered data in mockups. Use the packaged Demo. Build in the product directory with python planner.py and python make_guide.py. Keep example_values.json beside the generator. Run python test_metadata.py. Deliver only Planner.xlsx, Demo.xlsx, Guide.pdf and Notices.txt. Older notes follow.
+
+## 2026-12-15 • Owner review build
+Blank and demo verified through Drive. See CURRENT-TASK.md. No browser login requested going forward. Historical entries follow.
+
+# 2026-12-15 • Native bill regressions
+
+Use product branch. See CURRENT-TASK.md. Private Google demo restored to synthetic baseline after testing. Seven warning ranges were applied only to the owner QA copy. No owner-proof lock. No release approval. Prior history follows.
+
+# 2026-12-15 • V2 implementation in progress
+
+Read CURRENT-TASK.md and [V2 test record](products/001-annual-budget/V2-QA.md). Retain the original buyer files. Do not package this build or use prior screenshots. The following entries are historical.
+
+# 15 December 2026 • Version 2 audit
+
+Use the product branch until merged. See [audit](products/001-annual-budget/AUDIT.md) for defects and assigned roles. Do not treat earlier "working" as release clearance. Google Sheets first. No Excel claim. No external demos or shop actions. The instructions below are history.
+
+# 15 December 2026 • Annual Budget Planner
+
+The owner approved full build for 001. The coordinator and specialist agents produced working files, checked Sheets import and prepared an offline draft. No public links or publication. Check CURRENT-TASK.md and CHECKPOINT.json. Independent UX and release acceptance pending. No secrets in Git.
+
 # Verification handoff • 2026-12-14
 
 Start at [START-HERE.md](START-HERE.md). [CURRENT-TASK.md](CURRENT-TASK.md) owns the next step. Owner accepted P00.1 infrastructure only on 2026-12-14. PR #1 merged into main at b37f4cdfe2972efba68c9531deae36d9e6d74ddf. Its tree matched the approved HEAD. No GitHub statuses or PR/push workflows were listed. All product gates remain pending.
 
 ## P01 research
 
-Coordinator reviewed three independent assignments covering licensed reuse, buyer needs and QA. See CURRENT-TASK.md and LESSONS.md. Both code candidates remain unexecuted. Category evidence reviewed. Exact demand unresolved. No research delegated to the owner. No product or marketplace writes. Base ee52ec14ac08bb1b0cf1d11af7e282a8aa3f124a.
+Coordinator reviewed three independent assignments covering licensed reuse, buyer needs and QA. See CURRENT-TASK.md and LESSONS.md. Both code candidates remain unexecuted. Category evidence reviewed. Exact demand unresolved. No research delegated to the owner. No product or marketplace writes during P01. Base ee52ec14ac08bb1b0cf1d11af7e282a8aa3f124a.
 
 ## Codex evidence
 
