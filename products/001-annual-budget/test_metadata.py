@@ -23,6 +23,17 @@ def validate(path):
                     a,b = map(rc,[target.split(':')[0],target.split(':')[-1]])
                     return all(any(x<=r<=y and c<=col<=d for raw in validations for rng in raw.split() for ((x,c),(y,d)) in [list(map(rc,[rng.split(':')[0],rng.split(':')[-1]]))]) for r in range(a[0],b[0]+1) for col in range(a[1],b[1]+1))
                 check(f'{path.name} dates {i}', all(map(covered,required)),validations)
+            def formula(addr):
+                return cell(root,addr).findtext('{*}f') or ''
+            if i == 2:
+                check('fail closed on missing checks','I22:I221' in formula('H13') and 'H13' in formula('E6'),path.name)
+                check('scheduled funds included','"Check debit"' in formula('D10'),path.name)
+            if i == 3:
+                check('reject payment patterns',all('SUBSTITUTE(UPPER(G' in formula(a) for a in ('J6','J5005')),path.name)
+            if i == 4:
+                guards=[c for c in root.findall('.//{*}c') if c.get('r').startswith('I') and 'ISFORMULA' in (c.findtext('{*}f') or '')]
+                check('independent bill checks',len(guards)==200,len(guards))
+                check('due versus scheduled','"Check debit"' in formula('H22') and 'MIN(C22:D22)<' not in formula('H22').split('"Overdue"')[0],path.name)
             protection=root.find('{*}sheetProtection')
             styles=ET.fromstring(z.read('xl/styles.xml')).find('{*}cellXfs')
             def unlocked(c):
@@ -39,3 +50,4 @@ with tempfile.TemporaryDirectory() as work:
     for file in ['Planner.xlsx','Demo.xlsx']:validate(wd/file)
 print('Failures:',fails)
 sys.exit(bool(fails))
+

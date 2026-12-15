@@ -14,3 +14,16 @@ Full demo tested in the installed JS artifact-tool spreadsheet engine after rewr
 |Restore B9 and add 50 Food expense dated B8 on row 13|2450|900|550|36.66|
 
 No native UI verdict. Repeat after private import. Verify date picker, invalid paste, lock survival, formula corruption recovery, duplicate IDs, scheduled bills, wildcards and novice walkthrough per AUDIT.md. Issues 4–8 remain open. No Excel compatibility or release claim.
+
+## Native en_US Sheets import • 15 Dec 2026 • bill revision following 2be798e
+
+Reused same generator, dependencies and license. Coordinator reproduced RENT* as Posted, premature overdue and 1500 after replacing F22 on a synthetic baseline. Independent source reviewer identified missing H22 and =1000 bypasses in first patch. Added ID screening, due-date distinction, reserve inclusion and independent hidden I22:I221 checks. Run python test_metadata.py. 10 new assertions failed on baseline, 24/24 total passed after fix. Draft guard 3/3.
+
+Fresh full Demo.xlsx native import, connector writes and reads, no manual UI claim. Six date fields had DATE_BETWEEN. Test sequence and observed outcomes:
+
+- Clear Plan F22:I22, then restore with F22 set to =1000. Both suppress estimates and prompt undo.
+- Restore formulas. Transactions G9 RENT* gives Check Bill ID and suppresses totals.
+- Restore RENT01. Report 20 Jan 2027, due 25 Jan, debit 18 Jan. Check debit, 900 reserved, 600 left. On 26 Jan overdue with 900 reserved.
+- Original dates and F22 numeric 1000 give Restore formula and unavailable estimates.
+- Restore formulas, add row 13 Food expense 50 on 15 Jan. 2450 balance, 900 bills, 550 left, 36.66 daily. Clear row inputs to restore 2500/900/600/40.
+- Owner only. Seven warning-only ranges added after import via connector on this private demo only. Do not claim equivalent protection on buyer imports. Guard covers tested bill edits, not every possible modification. Manual UI, device, formula recovery and buyer path still pending. Keep issues open.

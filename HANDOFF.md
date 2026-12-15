@@ -1,3 +1,7 @@
+# 2026-12-15 • Native bill regressions
+
+Use product branch. See CURRENT-TASK.md. Private Google demo restored to synthetic baseline after testing. Seven warning ranges were applied only to the owner QA copy. No owner-proof lock. No release approval. Prior history follows.
+
 # 2026-12-15 • V2 implementation in progress
 
 Read CURRENT-TASK.md and [V2 test record](products/001-annual-budget/V2-QA.md). Retain the original buyer files. Do not package this build or use prior screenshots. The following entries are historical.

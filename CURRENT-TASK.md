@@ -1,3 +1,3 @@
-# Product 001 • V2 setup and entry
+# Product 001 • V2 private QA
 
-Design direction approved 2026-12-15. Generator now includes guided input and optional next income. Keep release on hold. Next verify an isolated private native Sheets import, date controls and formula recovery, then finish the remaining [audit cases](products/001-annual-budget/AUDIT.md). Gate 2 and 3 pending. No Etsy draft, public sharing or Facebook actions.
+Design approved only. Native bill regressions recorded in [test record](products/001-annual-budget/V2-QA.md). Next verify real desktop and mobile picker, warning and restore interactions, first-use walkthrough, blank import and annual rollovers. Do not assume protection travels through XLSX. Keep gates 2 and 3 pending. No Etsy draft, sharing or packaging.

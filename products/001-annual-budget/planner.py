@@ -91,12 +91,18 @@ def build(demo):
  t.data_validation('B6:B5005',dict(validate='list',source=['Income','Expense','Transfer']))
  t.data_validation('C6:C5005',dict(validate='list',source=['Pay','Housing','Food','Utilities','Transport','Health','Debt','Savings','Leisure','Subscriptions','Transfer','Other'],show_error=False))
  sample=[[d(2),'Income','Pay',2300,'Current',None,None,'PAY01','Net deposit'],[d(4),'Expense','Food',210,'Current',None,None,'TX02','Groceries'],[d(6),'Expense','Transport',90,'Current',None,None,'TX03','Train'],[d(9),'Expense','Housing',100,'Current',None,'RENT01','TX04','Part payment'],[d(11),'Expense','Utilities',140,'Current',None,'POWER01','TX05','Electricity'],[d(12),'Expense','Leisure',60,'Current',None,None,'TX06','Books'],[d(13),'Transfer','Transfer',200,'Current','Savings',None,'TX07','Internal move']]
+ def invalid_id(cell):
+  # Do not pass patterns or comparison operators through to SUMIFS.
+  stripped=f'UPPER({cell})'
+  for ch in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789':
+   stripped=f'SUBSTITUTE({stripped},"{ch}","")'
+  return f'OR(LEN({cell})>32,{stripped}<>"")'
  def cases(checks,default):
   for condition,v in reversed(checks):default=f'IF({condition},"{v}",{default})'
   return '='+default
  for i in range(6,5006):
   for j,f in enumerate([day,entry,entry,amt,entry,entry,entry,entry,entry]):t.write(i-1,j,sample[i-6][j] if demo and i<13 else None,f)
-  checks=[(f'COUNTA(A{i}:I{i})=0',''),(f'OR(COUNT(A{i},D{i})<>2,D{i}<=0,C{i}="",AND(B{i}<>"Income",B{i}<>"Expense",B{i}<>"Transfer"))','Check fields'),(f'OR(A{i}<{S}6,A{i}>=EDATE({S}6,12))','Outside year'),(f'AND(B{i}="Transfer",OR(E{i}="",F{i}="",E{i}=F{i}))','Check transfer'),(f'AND(G{i}<>"",OR(B{i}<>"Expense",COUNTIF(Plan!$A$22:$A$221,G{i})<>1))','Check Bill ID'),(f'AND(H{i}<>"",COUNTIF(H$6:H$5005,H{i})>1)','Duplicate ID'),(f'A{i}>{S}8','Future')]
+  checks=[(f'COUNTA(A{i}:I{i})=0',''),(f'OR(COUNT(A{i},D{i})<>2,D{i}<=0,C{i}="",AND(B{i}<>"Income",B{i}<>"Expense",B{i}<>"Transfer"))','Check fields'),(f'OR(A{i}<{S}6,A{i}>=EDATE({S}6,12))','Outside year'),(f'AND(B{i}="Transfer",OR(E{i}="",F{i}="",E{i}=F{i}))','Check transfer'),(f'AND(G{i}<>"",OR({invalid_id(f"G{i}")},B{i}<>"Expense",COUNTIF(Plan!$A$22:$A$221,G{i})<>1))','Check Bill ID'),(f'AND(H{i}<>"",COUNTIF(H$6:H$5005,H{i})>1)','Duplicate ID'),(f'A{i}>{S}8','Future')]
   t.write(f'J{i}',cases(checks,'"Posted"'),ok)
  t.autofilter('A5:J5005');t.repeat_rows(0,4);t.print_area('A1:J35')
  row(p,4,['Annual plan','Targets','Targets','Recorded','Recorded','Target − actual','In − out','Running cash'],hint)
@@ -111,20 +117,24 @@ def build(demo):
  p.write('A18','Year / YTD',head)
  for c in 'BCDEFG':p.write(c+'18',f'=SUM({c}6:{c}17)' if c!='F' else '=IF(COUNT(C6:C17)=12,C18-E18,"")',amount)
  p.write('H18',f'=IF({S}7="","",{S}7+G18)',result)
- merge(p,'A19:H19','Bills   /   Enter one row per occurrence. Link each payment in Transactions by Bill ID. The earlier of the due and debit dates sets the reserve.',sub)
- merge(p,'A20:H20','Row 18 shows annual targets, actuals to date and annual budget remaining in F18. Use unique bill IDs with letters and digits.',hint)
+ merge(p,'A19:H19','Bills   /   Enter one row per occurrence. Link payments by Bill ID. Check debit means the scheduled date passed. Confirm payment before the due date.',sub)
+ merge(p,'A20:H20','Row 18 shows annual targets, actuals to date and annual budget remaining in F18. Bill IDs: 1–32 letters or digits.',hint)
  row(p,21,['Bill ID','Bill name','Due date','Debit date','Bill amount','Paid','Outstanding','Status'],head)
  bills=[['RENT01','Rent',d(22),d(21),1000],['POWER01','Electricity',d(12),None,140],['INS01','Insurance',dt(2027,2,4),None,160]]
+ p.set_column('I:I',12,None,{'hidden':True})
  for i in range(22,222):
   for j,f in enumerate([entry,entry,day,day,amt]):p.write(i-1,j,bills[i-22][j] if demo and i<=24 else None,f)
   extra=f',{tr("G")},A{i}'
-  p.write(f'F{i}',f'=IF(A{i}="","",{total("Expense",extra)})',amount)
+  paid=total("Expense",extra)
+  p.write(f'F{i}',f'=IF(OR(A{i}="",{invalid_id(f"A{i}")}),"",{paid})',amount)
+  # Separate from editable data and displayed bill status. A missing check also fails closed.
+  p.write(f'I{i}',f'=IFERROR(IF(AND(_xlfn.ISFORMULA(F{i}),_xlfn.ISFORMULA(G{i}),_xlfn.ISFORMULA(H{i}),IF(OR(A{i}="",H{i}="Check fields"),TRUE,AND(F{i}={paid},G{i}=MAX(0,E{i}-F{i})))),1,0),0)',ok)
   p.write(f'G{i}',f'=IF(OR(A{i}="",E{i}=""),"",MAX(0,E{i}-F{i}))',amount)
-  p.write(f'H{i}',cases([(f'COUNTA(A{i}:E{i})=0',''),(f'OR(A{i}="",B{i}="",COUNT(C{i},E{i})<>2,AND(D{i}<>"",NOT(ISNUMBER(D{i}))),E{i}<=0)','Check fields'),(f'COUNTIF(A$22:A$221,A{i})>1','Duplicate ID'),(f'F{i}>E{i}','Overpaid'),(f'G{i}=0','Paid'),(f'MIN(C{i}:D{i})<{S}8','Overdue'),(f'MIN(C{i}:D{i})<={S}9','Reserved')],'"Later"'),ok)
+  p.write(f'H{i}',cases([(f'NOT(AND(_xlfn.ISFORMULA(F{i}),_xlfn.ISFORMULA(G{i})))','Restore formula'),(f'COUNTA(A{i}:E{i})=0',''),(f'OR({invalid_id(f"A{i}")},A{i}="",B{i}="",COUNT(C{i},E{i})<>2,AND(D{i}<>"",NOT(ISNUMBER(D{i}))),E{i}<=0)','Check fields'),(f'COUNTIF(A$22:A$221,A{i})>1','Duplicate ID'),(f'F{i}>E{i}','Overpaid'),(f'G{i}=0','Paid'),(f'C{i}<{S}8','Overdue'),(f'AND(ISNUMBER(D{i}),D{i}<{S}8)','Check debit'),(f'MIN(C{i}:D{i})<={S}9','Reserved')],'"Later"'),ok)
  p.print_area('A1:H38')
  # Input styles are unlocked. Recheck after conversion to native Sheets.
  for sh in (a,b,t,p):sh.protect('',{'autofilter':True})
- for s,area,vals in [(t,'J6:J5005',['Check fields','Outside year','Check transfer','Check Bill ID','Duplicate ID']),(p,'H22:H221',['Check fields','Duplicate ID','Overpaid','Overdue'])]:
+ for s,area,vals in [(t,'J6:J5005',['Check fields','Outside year','Check transfer','Check Bill ID','Duplicate ID']),(p,'H22:H221',['Check fields','Duplicate ID','Overpaid','Overdue','Check debit','Restore formula'])]:
   for val in vals:s.conditional_format(area,dict(type='cell',criteria='==',value='"'+val+'"',format=warning))
  merge(b,'A4:D4',f'=IF({S}13="Ready","As of "&TEXT({S}8,"dd mmm yyyy")&"    /    "&{S}5,"Complete Start Here")',dark)
  merge(b,'E4:H4',f'=IF({S}13="Ready","Next income   "&IF({S}9="","Optional",TEXT({S}9,"dd mmm yyyy")),"Waiting for setup")',dark)
@@ -136,15 +146,16 @@ def build(demo):
   merge(b,start+'5:'+end+'5',k,light if j==2 else label)
   merge(b,start+'6:'+end+'6',f'=IF(OR({S}13<>"Ready",D13+H13>0),"—",{v})',hero if j==2 else kpi)
  merge(b,'A7:D7','01    Cash movement   /   Year to date',sub);merge(b,'E7:H7','02    Cash set aside   /   Until next income',sub)
- left=[('Income to date','Plan!D18'),('Expenses to date','Plan!E18'),('Bills to cover','SUMIF(Plan!H22:H221,"Overdue",Plan!G22:G221)+SUMIF(Plan!H22:H221,"Reserved",Plan!G22:G221)'),('Overdue bills included','COUNTIF(Plan!H22:H221,"Overdue")'),('Days to next income',f'MAX(0,{S}9-{S}8)'),('Transactions to review','+'.join(f'COUNTIF(Transactions!J6:J5005,"{v}")' for v in ['Check fields','Outside year','Check transfer','Check Bill ID','Duplicate ID']))]
- right=[('Essentials left',S+'10+0'),('Savings reserve',S+'11+0'),('Safety buffer',S+'12+0'),('Total set aside incl. bills','SUM(H8:H10)+D10'),('Cash less commitments','Plan!H18-H11'),('Bills to review','COUNTIF(Plan!H22:H221,"Check fields")+COUNTIF(Plan!H22:H221,"Duplicate ID")+COUNTIF(Plan!H22:H221,"Overpaid")')]
+ left=[('Income to date','Plan!D18'),('Expenses to date','Plan!E18'),('Bills to cover','SUMIF(Plan!H22:H221,"Check debit",Plan!G22:G221)+SUMIF(Plan!H22:H221,"Overdue",Plan!G22:G221)+SUMIF(Plan!H22:H221,"Reserved",Plan!G22:G221)'),('Overdue bills included','COUNTIF(Plan!H22:H221,"Overdue")'),('Days to next income',f'MAX(0,{S}9-{S}8)'),('Transactions to review','+'.join(f'COUNTIF(Transactions!J6:J5005,"{v}")' for v in ['Check fields','Outside year','Check transfer','Check Bill ID','Duplicate ID']))]
+ right=[('Essentials left',S+'10+0'),('Savings reserve',S+'11+0'),('Safety buffer',S+'12+0'),('Total set aside incl. bills','SUM(H8:H10)+D10'),('Cash less commitments','Plan!H18-H11'),('Bills to review','COUNTIF(Plan!H22:H221,"Check fields")+COUNTIF(Plan!H22:H221,"Duplicate ID")+COUNTIF(Plan!H22:H221,"Overpaid")+200-COUNTIF(Plan!I22:I221,1)')]
  count=fmt(IV,INK,True,11,'right','0')
  for block,key,items in [('A{}:C{}','D',left),('E{}:G{}','H',right)]:
   for i,(k,v) in enumerate(items,8):
    merge(b,block.format(i,i),k,lab)
    if (key=='D' and i in (10,12)) or (key=='H' and i in (11,12)):v=f'IF({S}9="","",{v})'
+   if key=="H" and i in (11,12):v=f'IF(D13+H13>0,"",{v})'
    b.write(key+str(i),'='+v if i==13 else f'=IF({S}13="Ready",{v},"")',count if i==13 or key=='D' and i in (11,12) else amount)
- merge(b,'A14:H14',f'=IF({S}13<>"Ready","Start Here   /   Check your dates and opening cash.",IF(D13+H13>0,"Review flagged rows in Transactions and Plan before relying on any totals.",IF({S}9="","Annual view   /   Add your next income date in Start Here B9 for spending estimates.",IF(H12<0,"Shortfall   /   Your commitments exceed posted cash. Review unpaid bills and reserves.",IF(D12=0,"Income due today   /   Confirm the deposit before advancing your date.",IF(D11>0,"Check overdue bills in Plan. They are included in your reserve.","Up to date   /   All entered rows passed basic checks. Confirm your bank balance."))))))',dark)
+ merge(b,'A14:H14',f'=IF({S}13<>"Ready","Start Here   /   Check your dates and opening cash.",IF(COUNTIF(Plan!I22:I221,1)<>200,"Formula replaced in Plan. Undo the edit or restore a previous version.",IF(D13+H13>0,"Review flagged rows in Transactions and Plan before relying on any totals.",IF({S}9="","Annual view   /   Add your next income date in Start Here B9 for spending estimates.",IF(H12<0,"Shortfall   /   Your commitments exceed posted cash. Review unpaid bills and reserves.",IF(D12=0,"Income due today   /   Confirm the deposit before advancing your date.",IF(D11>0,"Check overdue bills in Plan. They are included in your reserve.",IF(COUNTIF(Plan!H22:H221,"Check debit")>0,"Check debit   /   Confirm the scheduled payment in Plan. The bill is still reserved.","Up to date   /   All entered rows passed basic checks. Confirm your bank balance."))))))))',dark)
  merge(b,'A15:H15','Negative values in parentheses indicate a shortfall. Transfers between included accounts are excluded. See Plan for monthly detail.',hint)
  for j,series in enumerate([[('Target','C',TEAL),('Posted','E','#89AF28')],[('Income','D',TEAL),('Expenses','E','#89AF28')]]):
   chart=w.add_chart({'type':'column'})
@@ -158,3 +169,4 @@ def build(demo):
  b.print_area('A1:H26')
  w.close()
 for demo in [True,False]:build(demo)
+
