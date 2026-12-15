@@ -1,3 +1,6 @@
+## 2026-12-15 • V2.3
+Old private Google links updated in place after backup. Never use owner-entered data in mockups. Use the packaged Demo. Build in the product directory with python planner.py and python make_guide.py. Keep example_values.json beside the generator. Run python test_metadata.py. Deliver only Planner.xlsx, Demo.xlsx, Guide.pdf and Notices.txt. Older notes follow.
+
 ## 2026-12-15 • Owner review build
 Blank and demo verified through Drive. See CURRENT-TASK.md. No browser login requested going forward. Historical entries follow.
 

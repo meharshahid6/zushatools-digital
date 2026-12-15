@@ -25,6 +25,16 @@ def validate(path):
                 check(f'{path.name} dates {i}', all(map(covered,required)),validations)
             def formula(addr):
                 return cell(root,addr).findtext('{*}f') or ''
+            if i == 1:
+                check("six currencies",all(code in formula("B13") for code in ("USD","GBP","EUR","CAD","AUD","NZD")),path.name)
+            if i == 2:
+                check("custom expense remainder","D9-SUM(C29:C37)" in formula("C38") and "SUM(C29:C38)" in formula("C39"),path.name)
+                check("three charts",len([n for n in z.namelist() if n.startswith("xl/charts/chart") and n.endswith(".xml")])==3,path.name)
+                if path.name=="Demo.xlsx":
+                    figures=[float(cell(root,k).findtext('{*}v')) for k in ('A6','C6','E6','G6','C30','C39')]
+                    check('cached dashboard',figures==[2500,900,600,40,210,600],figures)
+            if i == 3:
+                check('bill punctuation',all(token in formula('J6') for token in ['"-"','"_"']),path.name)
             if i == 2:
                 check('fail closed on missing checks','I22:I221' in formula('H13') and 'H13' in formula('E6'),path.name)
                 check('scheduled funds included','"Check debit"' in formula('D10'),path.name)

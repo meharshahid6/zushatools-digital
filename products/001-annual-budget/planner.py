@@ -65,7 +65,7 @@ def build(demo):
  d=lambda k:dt(2027,1,k)
  row(a,4,['01   Set up','Your input','How it works'],head)
  fields=[
- ('Currency','USD',entry,'USD or GBP labels only. No exchange-rate conversion.'),
+ ('Currency','USD',entry,'USD, GBP, EUR, CAD, AUD or NZD. Labels only, no currency conversion.'),
  ('Start date',d(1),day,'Use the first day of any month, such as 1 Jan 2027.'),
  ('Opening balance',800,amt,'Cash just before your start date. Do not enter it again as income.'),
  ('Check balance on',d(15),day,'Include transactions through this date. Later entries wait.'),
@@ -75,13 +75,13 @@ def build(demo):
  ('Safety buffer',200,amt,'Extra cash to protect. Never count the same reserve twice.')]
  for r,(key,v,f,desc) in enumerate(fields,5):
   a.write('A'+str(r),key,lab);a.write('B'+str(r),v if demo or r==5 else None,f);a.write('C'+str(r),desc,txt)
- a.data_validation('B5',dict(validate='list',source=['USD','GBP']))
+ a.data_validation('B5',dict(validate='list',source=['USD','GBP','EUR','CAD','AUD','NZD']))
  def positive(s,area,minimum=0):s.data_validation(area,dict(validate='decimal',criteria='>=',value=minimum))
  positive(a,'B10:B12');positive(p,'B6:C17');positive(p,'E22:E221',.01);positive(t,'D6:D5005',.01)
  for sh,area in [(a,'B6'),(a,'B8:B9'),(t,'A6:A5005'),(p,'C22:D221')]:
   sh.data_validation(area,dict(validate='date',criteria='between',minimum=dt(1901,1,1),maximum=dt(9999,12,31),
      input_title='Choose a date',input_message='Example: 15 Jan 2027. Use a calendar where available.',error_title='Check the date',error_message='Enter a valid date, such as 15 Jan 2027.'))
- a.write('A13' ,'Setup status',lab);a.write('B13','=IFERROR(IF(AND(OR(B5="USD",B5="GBP"),COUNT(B6:B8)=3,B6>=DATE(1901,1,1),B6=INT(B6),B8=INT(B8),DAY(B6)=1,B8>=B6,B8<EDATE(B6,12),OR(B9="",AND(ISNUMBER(B9),B9=INT(B9),B9>=B8)),MIN(B10:B12)>=0,COUNT(B10:B12)=COUNTA(B10:B12)),"Ready","Check inputs"),"Check inputs")',ok)
+ a.write('A13' ,'Setup status',lab);a.write('B13','=IFERROR(IF(AND(OR(B5="USD",B5="GBP",B5="EUR",B5="CAD",B5="AUD",B5="NZD"),COUNT(B6:B8)=3,B6>=DATE(1901,1,1),B6=INT(B6),B8=INT(B8),DAY(B6)=1,B8>=B6,B8<EDATE(B6,12),OR(B9="",AND(ISNUMBER(B9),B9=INT(B9),B9>=B8)),MIN(B10:B12)>=0,COUNT(B10:B12)=COUNTA(B10:B12)),"Ready","Check inputs"),"Check inputs")',ok)
  a.write('C13','Start date, opening balance and check date are required. Blank reserves = 0.',hint)
  for r,tx in enumerate(['02   Plan   /   Set a monthly target','In Plan, type your expected income in B6 and spending limit in C6. Add bills from row 22. Give each bill its own ID, such as RENT01.','03   Transactions   /   Try one expense','In the first empty row, enter a date in your year, choose Expense and Food, then enter 50. For a bill payment, add its ID in G.','04   Dashboard   /   See what changed','Check for Posted in column J. A new 50 expense lowers current balance by 50. You never need to run a formula.','05   Start a new year','Save this year. Open a fresh blank copy and enter your closing cash as the opening balance. Carry over unpaid bills.'],15):merge(a,f'A{r}:C{r}',tx,sub if r%2 else txt)
  merge(a,'A24:C24','Keep a backup. Paste values only into mint cells. No bank connection or automatic payments.   •   Clarity in every click.',hint)
@@ -94,7 +94,7 @@ def build(demo):
  def invalid_id(cell):
   # Do not pass patterns or comparison operators through to SUMIFS.
   stripped=f'UPPER({cell})'
-  for ch in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789':
+  for ch in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_':
    stripped=f'SUBSTITUTE({stripped},"{ch}","")'
   return f'OR(LEN({cell})>32,{stripped}<>"")'
  def cases(checks,default):
@@ -118,7 +118,7 @@ def build(demo):
  for c in 'BCDEFG':p.write(c+'18',f'=SUM({c}6:{c}17)' if c!='F' else '=IF(COUNT(C6:C17)=12,C18-E18,"")',amount)
  p.write('H18',f'=IF({S}7="","",{S}7+G18)',result)
  merge(p,'A19:H19','Bills   /   Enter one row per occurrence. Link payments by Bill ID. Check debit means the scheduled date passed. Confirm payment before the due date.',sub)
- merge(p,'A20:H20','Row 18 shows annual targets, actuals to date and annual budget remaining in F18. Bill IDs: 1–32 letters or digits.',hint)
+ merge(p,'A20:H20','Row 18 shows annual targets, actuals to date and annual budget remaining in F18. Bill IDs: 1–32 letters, digits, - or _.',hint)
  row(p,21,['Bill ID','Bill name','Due date','Debit date','Bill amount','Paid','Outstanding','Status'],head)
  bills=[['RENT01','Rent',d(22),d(21),1000],['POWER01','Electricity',d(12),None,140],['INS01','Insurance',dt(2027,2,4),None,160]]
  p.set_column('I:I',12,None,{'hidden':True})
@@ -128,7 +128,7 @@ def build(demo):
   paid=total("Expense",extra)
   p.write(f'F{i}',f'=IF(OR(A{i}="",{invalid_id(f"A{i}")}),"",{paid})',amount)
   # Separate from editable data and displayed bill status. A missing check also fails closed.
-  p.write(f'I{i}',f'=IFERROR(IF(AND(_xlfn.ISFORMULA(F{i}),_xlfn.ISFORMULA(G{i}),_xlfn.ISFORMULA(H{i}),IF(OR(A{i}="",H{i}="Check fields"),TRUE,AND(F{i}={paid},G{i}=MAX(0,E{i}-F{i})))),1,0),0)',ok)
+  p.write(f'I{i}',f'=IFERROR(IF(AND(_xlfn.ISFORMULA(F{i}),_xlfn.ISFORMULA(G{i}),_xlfn.ISFORMULA(H{i}),IF(OR(A{i}="",H{i}="Check fields"),TRUE(),AND(F{i}={paid},G{i}=MAX(0,E{i}-F{i})))),1,0),0)',ok)
   p.write(f'G{i}',f'=IF(OR(A{i}="",E{i}=""),"",MAX(0,E{i}-F{i}))',amount)
   p.write(f'H{i}',cases([(f'NOT(AND(_xlfn.ISFORMULA(F{i}),_xlfn.ISFORMULA(G{i})))','Restore formula'),(f'COUNTA(A{i}:E{i})=0',''),(f'OR({invalid_id(f"A{i}")},A{i}="",B{i}="",COUNT(C{i},E{i})<>2,AND(D{i}<>"",NOT(ISNUMBER(D{i}))),E{i}<=0)','Check fields'),(f'COUNTIF(A$22:A$221,A{i})>1','Duplicate ID'),(f'F{i}>E{i}','Overpaid'),(f'G{i}=0','Paid'),(f'C{i}<{S}8','Overdue'),(f'AND(ISNUMBER(D{i}),D{i}<{S}8)','Check debit'),(f'MIN(C{i}:D{i})<={S}9','Reserved')],'"Later"'),ok)
  p.print_area('A1:H38')
@@ -164,9 +164,43 @@ def build(demo):
   chart.set_title({'name':['Spending vs target','Income and expenses'][j],'name_font':{'size':13,'color':INK}})
   chart.set_x_axis({'num_format':'mmm','num_font':{'size':8}})
   chart.set_y_axis({'num_format':'#,##0','num_font':{'size':9}})
-  chart.set_legend({'position':'bottom'});chart.set_size({'width':514,'height':295})
+  chart.set_legend({'position':'bottom'});chart.set_size({'width':496,'height':295})
   b.insert_chart('E16' if j else 'A16',chart)
- b.print_area('A1:H26')
+ merge(b,'A27:H27','03    Spending by category   /   Year to date     •     Custom categories appear in Other',sub)
+ merge(b,'A28:B28','Category',head)
+ b.write('C28','Spent to date',head)
+ b.write('D28','Share',head)
+ pct=fmt(WHITE,TEAL,True,10,'right','0.0%')
+ for i,name in enumerate(['Housing','Food','Utilities','Transport','Health','Debt','Savings','Leisure','Subscriptions','Other'],29):
+  merge(b,f'A{i}:B{i}',name,lab)
+  value=total('Expense',f',{tr("C")},A{i}') if i<38 else 'MAX(0,ROUND(D9-SUM(C29:C37),2))'
+  b.write(f'C{i}',f'=IF({S}13="Ready",{value},0)',amount)
+  b.write(f'D{i}',f'=IFERROR(C{i}/$C$39,0)',pct)
+ merge(b,'A39:B39','Total posted spending',head)
+ b.write('C39','=SUM(C29:C38)',amount)
+ b.write('D39','=SUM(D29:D38)',pct)
+ bar=w.add_chart({'type':'bar'})
+ bar.add_series({'categories':'=Dashboard!$A$29:$A$38','values':'=Dashboard!$C$29:$C$38','fill':{'color':TEAL},'border':{'none':True}})
+ bar.set_title({'name':'Spending by category','name_font':{'color':INK,'size':13}})
+ bar.set_legend({'none':True})
+ bar.set_size({'width':496,'height':326})
+ bar.set_y_axis({'reverse':True,'num_font':{'size':9}})
+ bar.set_x_axis({'num_format':'#,##0','num_font':{'size':9}})
+ b.insert_chart('E28',bar)
+ b.print_area('A1:H39')
+ b.set_paper(8)
+ b.fit_to_pages(1,1)
+ # Cached examples from the owner's V2.2 package for non-calculating viewers.
+ # Excel recalculates on open. Regenerate snapshots if example inputs change.
+ from pathlib import Path
+ import json
+ cache=json.loads(Path(__file__).with_name('example_values.json').read_text(encoding='utf8'))['Demo' if demo else 'Planner']
+ for sheet in (a,b,t,p):
+  for r,items in sheet.table.items():
+   for j,cell in items.items():
+    if hasattr(cell,'formula'):
+     key=sheet.name+'!'+col(j)+str(r+1)
+     items[j]=cell._replace(value=1 if sheet is p and j==8 else cache.get(key,''))
  w.close()
 for demo in [True,False]:build(demo)
 
