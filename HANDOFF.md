@@ -1,3 +1,7 @@
+# 2026-12-15 • V2 implementation in progress
+
+Read CURRENT-TASK.md and [V2 test record](products/001-annual-budget/V2-QA.md). Retain the original buyer files. Do not package this build or use prior screenshots. The following entries are historical.
+
 # 15 December 2026 • Version 2 audit
 
 Use the product branch until merged. See [audit](products/001-annual-budget/AUDIT.md) for defects and assigned roles. Do not treat earlier "working" as release clearance. Google Sheets first. No Excel claim. No external demos or shop actions. The instructions below are history.

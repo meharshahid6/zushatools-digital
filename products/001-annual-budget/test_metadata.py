@@ -1,0 +1,41 @@
+"""Adapted from verify_numbers.py. Run python test_metadata.py [planner.py] with Python 3.11+ and XlsxWriter."""
+import sys, zipfile, subprocess, tempfile
+from pathlib import Path
+from xml.etree import ElementTree as ET
+NS = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
+ET.register_namespace('', NS[1:-1])
+fails = []
+def check(name, test, actual):
+    print('PASS' if test else 'FAIL', name, actual, flush=True)
+    if not test: fails.append(name)
+def worksheet(z, i):
+    return ET.fromstring(z.read(f'xl/worksheets/sheet{i}.xml'))
+def cell(root, address):
+    return root.find(f'.//{NS}c[@r="{address}"]')
+def validate(path):
+    with zipfile.ZipFile(path) as z:
+        for i, required in enumerate([['B6','B8','B9'],[],['A6:A5005'],['C22:D221']],1):
+            root=worksheet(z,i)
+            validations = [k.get('sqref') for k in root.findall('.//{*}dataValidation') if k.get('type')=='date']
+            if required:
+                def covered(target):
+                    from xlsxwriter.utility import xl_cell_to_rowcol as rc
+                    a,b = map(rc,[target.split(':')[0],target.split(':')[-1]])
+                    return all(any(x<=r<=y and c<=col<=d for raw in validations for rng in raw.split() for ((x,c),(y,d)) in [list(map(rc,[rng.split(':')[0],rng.split(':')[-1]]))]) for r in range(a[0],b[0]+1) for col in range(a[1],b[1]+1))
+                check(f'{path.name} dates {i}', all(map(covered,required)),validations)
+            protection=root.find('{*}sheetProtection')
+            styles=ET.fromstring(z.read('xl/styles.xml')).find('{*}cellXfs')
+            def unlocked(c):
+                p=styles[int(c.get('s',0))].find('{*}protection')
+                return p is not None and p.get('locked')=='0'
+            edits=[['B5','B6','B7','B8','B9','B10','B11','B12'],[],['A6','B6','D6','A5005'],['B6','C6','C22','D22','E221']][i-1]
+            exposed=[c.get('r') for c in root.findall('.//{*}c') if c.find('{*}f') is not None and unlocked(c)]
+            frozen=[a for a in edits if not unlocked(cell(root,a))]
+            check(f'{path.name} protected {i}',protection is not None and protection.get('sheet')=='1' and not exposed and not frozen, (len(exposed),frozen))
+
+with tempfile.TemporaryDirectory() as work:
+    wd=Path(work)
+    subprocess.run([sys.executable,str(Path(sys.argv[1] if len(sys.argv)>1 else 'planner.py').resolve())],cwd=wd,check=True)
+    for file in ['Planner.xlsx','Demo.xlsx']:validate(wd/file)
+print('Failures:',fails)
+sys.exit(bool(fails))

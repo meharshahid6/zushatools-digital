@@ -1,3 +1,3 @@
-# Product 001 • Version 2 planning
+# Product 001 • V2 setup and entry
 
-Phase 01 audit recorded in [AUDIT.md](products/001-annual-budget/AUDIT.md). Existing buyer package on hold. Next step is a light-theme UX preview for owner review. Retain originals. Keep the annual planning focus. No product edits in this audit. Do not touch Etsy drafts without fresh explicit permission. No Facebook activity. Owner gates 2 and 3 are pending.
+Design direction approved 2026-12-15. Generator now includes guided input and optional next income. Keep release on hold. Next verify an isolated private native Sheets import, date controls and formula recovery, then finish the remaining [audit cases](products/001-annual-budget/AUDIT.md). Gate 2 and 3 pending. No Etsy draft, public sharing or Facebook actions.
