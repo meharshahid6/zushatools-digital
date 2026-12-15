@@ -1,3 +1,3 @@
-# P01 • Research and scope review
+# 001 • Working build ready for owner review
 
-Read [research](products/001-annual-budget/RESEARCH.md) and [PRD](products/001-annual-budget/PRD.md). Research belongs to the coordinator. The owner decides only whether to approve the narrow prototype under demand uncertainty. No build or external actions approved. Record dated approval separately before implementation.
+Review the private buyer ZIP, PDF and seller pack. No Etsy listing was created. The authorized draft request was rejected for missing MCP Bearer authentication. Neither Etsy OAuth nor client settings supply that missing credential. The current upload adapter requires public URLs. Keep buyer files private and use a supported private upload route. Do not publish. See [QA results](products/001-annual-budget/QA.md).

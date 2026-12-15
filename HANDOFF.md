@@ -1,10 +1,14 @@
+# 15 December 2026 • Annual Budget Planner
+
+The owner approved full build for 001. The coordinator and specialist agents produced working files, checked Sheets import and prepared an offline draft. No public links or publication. Check CURRENT-TASK.md and CHECKPOINT.json. Independent UX and release acceptance pending. No secrets in Git.
+
 # Verification handoff • 2026-12-14
 
 Start at [START-HERE.md](START-HERE.md). [CURRENT-TASK.md](CURRENT-TASK.md) owns the next step. Owner accepted P00.1 infrastructure only on 2026-12-14. PR #1 merged into main at b37f4cdfe2972efba68c9531deae36d9e6d74ddf. Its tree matched the approved HEAD. No GitHub statuses or PR/push workflows were listed. All product gates remain pending.
 
 ## P01 research
 
-Coordinator reviewed three independent assignments covering licensed reuse, buyer needs and QA. See CURRENT-TASK.md and LESSONS.md. Both code candidates remain unexecuted. Category evidence reviewed. Exact demand unresolved. No research delegated to the owner. No product or marketplace writes. Base ee52ec14ac08bb1b0cf1d11af7e282a8aa3f124a.
+Coordinator reviewed three independent assignments covering licensed reuse, buyer needs and QA. See CURRENT-TASK.md and LESSONS.md. Both code candidates remain unexecuted. Category evidence reviewed. Exact demand unresolved. No research delegated to the owner. No product or marketplace writes during P01. Base ee52ec14ac08bb1b0cf1d11af7e282a8aa3f124a.
 
 ## Codex evidence
 

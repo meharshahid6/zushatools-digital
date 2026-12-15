@@ -9,3 +9,5 @@ Append dated owner decisions with scope and evidence here. Reflect approvals in 
 - 2026-12-14 — Owner requested one coordinating chat, delegated tasks, ongoing learning and research kickoff. No product approval implied.
 
 - 2026-12-14 — Coordinator owns market and review research within policy. No manual seller research prerequisite. Product approval remains separate.
+
+- 2026-12-15 — Owner approved product 001 build, requesting a full working tool instead of a limited prototype, buyer guides and listing preparation through Etsy draft only. Deliver privately by ZIP and PDF. No public Google sharing. Checkpoints 2 and 3 are not signed off. Owner alone publishes.

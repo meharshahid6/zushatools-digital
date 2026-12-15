@@ -1,5 +1,5 @@
 {
-  "phase": "P01",
+  "phase": "P02",
   "infrastructureAcceptance": {
     "status": "accepted",
     "date": "2026-12-14",
@@ -8,7 +8,11 @@
   },
   "product": "001",
   "ownerApprovals": {
-    "1": null,
+    "1": {
+      "date": "2026-12-15",
+      "scope": "001 full working planner, UX fixes, delivery materials, SEO and draft preparation",
+      "status": "accepted"
+    },
     "2": null,
     "3": null
   }
