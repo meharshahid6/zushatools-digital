@@ -1,0 +1,9 @@
+[
+  {"id":"QA-009","code":"VERSION","case":{"delivery_version":"old"},"fix":"Compare the exact buyer package with the tested build. Check both workbooks, the guide and all linked copies."},
+  {"id":"QA-010","code":"PREVIEW","case":{"preview_tabs":["Calendar"]},"fix":"Remove invented tabs from the gallery. Compare every visible screen and control with the shipped product."},
+  {"id":"QA-011","code":"AI","case":{"disclosed_for":["images"]},"fix":"Describe the real scope of AI assistance, including development and documentation where applicable."},
+  {"id":"QA-012","code":"COPY","case":{"buyer_copy_verified":false},"fix":"Check both links as a buyer and record the outcome, or remove one-click claims and explain import. Keep masters private."},
+  {"id":"QA-013","code":"NOTICE","case":{"notice_verified":false},"fix":"Review attribution and restore applicable notices alongside original product terms."},
+  {"id":"QA-014","code":"PRICE","case":{"effective_cents":999},"fix":"Check both list and discounted USD prices against the owner floor."},
+  {"id":"QA-015","code":"MANUAL","case":{"manual_checks_pending":["date picker"]},"fix":"Test the intended device and app. Keep unsupported promises out of marketing."}
+]

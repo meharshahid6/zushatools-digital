@@ -1,0 +1,25 @@
+{
+  "product": "001",
+  "reviewed": "2026-12-18",
+  "recheck_on": "2026-12-25",
+  "source": "8f65fe674955a5b9ce7cb62cc22f2a67720abf3b",
+  "candidate": "2.3",
+  "archive_sha256": "f0b33b57f912e5c43a34377894ac2545aecd0786a59b93ba21f15f9c68f333e6",
+  "files": ["Planner.xlsx","Demo.xlsx","Guide.pdf","Notices.txt"],
+  "notice": ["MIT License","Copyright (c) 2026 Haseeb Siddiqui"],
+  "tabs": ["Start Here","Dashboard","Transactions","Plan"],
+  "observed": {
+    "delivery_version": "2.2",
+    "price_cents": 900,
+    "effective_cents": 900,
+    "preview_verified": false,
+    "preview_tabs": ["Dashboard","Payday Engine","Calendar","Analytics"],
+    "ai_used_for": ["workbook","guide","images"],
+    "disclosed_for": ["images"],
+    "copy_links_promised": true,
+    "buyer_copy_verified": false,
+    "notice_verified": false,
+    "manual_checks_pending": ["desktop Excel","mobile entry","date picker","formula recovery"]
+  },
+  "expected_holds": ["AI","COPY","MANUAL","NOTICE","PREVIEW","PRICE","VERSION"]
+}

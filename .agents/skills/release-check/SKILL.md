@@ -7,6 +7,8 @@ description: Verify release evidence, Etsy content and draft safety before hando
 
 Read POLICY.md. Check seller originality, licenses, AI disclosure, 13 relevant tags, truthful previews, working delivery links and price including discounts. Run python3 checks/draft_guard.py from root. Its unit tests do not certify a listing. No automated Etsy analytics. Keep offline unless permissions are proven. Never publish.
 
+Follow quality/README.md. Run python3 checks/quality.py --product PRODUCT_ID --archive PATH_TO_ZIP --strict with the actual product and archive. Report any hold and check the separate PDF, buyer links and manual evidence before recommending release.
+
 ## The Gate Function
 
 ```
