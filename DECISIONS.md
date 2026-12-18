@@ -15,3 +15,5 @@ Append dated owner decisions with scope and evidence here. Reflect approvals in 
 - 2026-12-15 — Owner delegated platform selection and authorized staged audit and GitHub issue tracking. New restriction supersedes prior draft direction. Do not create, edit or submit an Etsy draft without fresh explicit owner permission. Publication stays owner-only. No Facebook action authorized by this record.
 
 - 2026-12-15 — Owner liked and approved the V2 interactive design direction only. Implement in stages under gate 1. No acceptance of the functioning workbook, packaging, shop drafts or public sharing.
+
+- 2026-12-18 — Owner instructed research and development after selection of small business accounting spreadsheet. “is pe sari resech start kar k kaam start kar do”. Gate 1 for 002 covers private working prototype and tests only. No acceptance of UX, packaging, Etsy changes or publishing. Prior 001 gates preserved.

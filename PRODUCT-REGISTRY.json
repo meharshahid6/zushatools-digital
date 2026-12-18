@@ -1,3 +1,8 @@
 {
-  "001": {"prd": "products/001-annual-budget/PRD.md"}
+  "001": {
+    "prd": "products/001-annual-budget/PRD.md"
+  },
+  "002": {
+    "prd": "products/002-small-business/PRD.md"
+  }
 }

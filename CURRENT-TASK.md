@@ -1,1 +1,2 @@
-Product 001 • V2.3 workbook source and owner ZIP delivered. Read products/001-annual-budget/V2-QA.md before listing claims. Next stage after source review is mockups and video. No Etsy draft, public sharing or release approval. Native Excel desktop and mobile UI checks remain open.
+# P02 • 002
+Research and build a private bookkeeping prototype. Check products/002-small-business/PRD.md. No publication, listing, or release clearance.
