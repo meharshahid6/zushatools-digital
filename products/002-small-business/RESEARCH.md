@@ -22,3 +22,5 @@ Household alternative had 1,623 matches but two recently reviewed shops with 70%
 2. Reconcile a negative month, prior-year boundary and duplicated lines. Validate dates, formula overwrite, restore, mobile layout, large paste, Google import, warning behavior and blank onboarding.
 3. Test $14.99 vs $19.99 separately after owner approval. Track visits, conversion and support issues, no discount below $10. Thumbnail hypothesis: show exactly why profit 2,255 exceeds net cash 1,405 by 850. One differentiator per image, actual demo only.
 4. Optional later work: accountant export, multiple deposits for a single batch, volume extension and exact reporting cutoffs. Never imply auto sync, tax filing, audit readiness or native Excel support without proof.
+## Scope check • 18 December 2026
+MCP Pro reported connected. Production access confirmation alone does not establish the approved analytics scope. No fresh listing or review analytics performed in this follow-up. No change to pricing or competitor conclusions. Recheck against documented approved use before requesting data.

@@ -1,2 +1,2 @@
 # P02 • 002 owner review
-Review private Demo and Blank v0.1. Read products/002-small-business/QA.md. Await UX acceptance before packaging. No listing actions.
+Both native prototypes include invoice follow-up on Overview. Use all three native functions for new imports. Check QA.md. Etsy automated competitor analytics scope remains unverified. UX approval and manual testing pending. No packaging or listing edits.
