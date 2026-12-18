@@ -12,6 +12,10 @@ Read START-HERE.md first and the relevant PRD only for product work. Follow BRAN
 - Follow POLICY.md before research or external writes. Only prepare drafts. Owner alone publishes. Keep asking price and discounted price at least USD 10. No review incentives or discounts linked to ratings.
 - At handoff replace stale evidence in HANDOFF.md and update CURRENT-TASK.md with the next action. Keep START-HERE.md stable. New accounts need their own private repository access and provider authentication. Do not assume previous chat memory, active integrations or background agents.
 
+## Continuous improvement
+
+At startup run python3 checks/quality.py and read [the shared regression register](quality/README.md). Before a fix reproduce the failure and extend the closest test. After independent review preserve the case, update the evidence, and carry remaining holds into the handoff. Never treat CI success as release approval.
+
 ## Mandatory reuse and portable workflows
 
 Before implementing any source file, use reuse-first. If a suitable licensed, commercially compatible solution exists, adapt it instead of rebuilding. Retain required notices. Do not vendor whole repositories unnecessarily. If no eligible option exists, document the search and discuss the uncovered gap before bespoke implementation. Never resell lightly edited templates.

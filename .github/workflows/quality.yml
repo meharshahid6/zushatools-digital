@@ -1,0 +1,31 @@
+name: Product quality
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check existing draft restrictions
+        run: python3 checks/draft_guard.py
+      - name: Replay every recorded regression
+        run: python3 -m unittest discover -s checks -v
+      - name: Report product holds separately from test health
+        run: |
+          echo '## Offline product review (no release authority)' >> "$GITHUB_STEP_SUMMARY"
+          python3 checks/quality.py | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash

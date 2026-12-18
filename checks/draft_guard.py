@@ -2,6 +2,12 @@
 import unittest
 
 
+def price_ok(manifest):
+    return (type(manifest) is dict
+            and all(type(manifest.get(k)) is int for k in ("price_cents", "effective_cents"))
+            and 1000 <= manifest["effective_cents"] <= manifest["price_cents"])
+
+
 def eligible(manifest):
     required = {"shop_id", "state", "currency", "price_cents", "effective_cents",
                 "rights_checked", "qa_passed", "write_authorized"}
@@ -10,8 +16,7 @@ def eligible(manifest):
     return (manifest["shop_id"] == "69616460"
             and manifest["state"] == "draft"
             and manifest["currency"] == "USD"
-            and all(type(manifest[k]) is int for k in ("price_cents", "effective_cents"))
-            and 1000 <= manifest["effective_cents"] <= manifest["price_cents"]
+            and price_ok(manifest)
             and all(manifest[k] is True for k in
                     ("rights_checked", "qa_passed", "write_authorized")))
 
