@@ -4,6 +4,8 @@ Read START-HERE.md first and the relevant PRD only for product work. Follow BRAN
 
 ## Working method
 
+- For this project, “research” means live Etsy marketplace research through Etsy MCP Pro using the official Etsy API unless the owner specifies another scope. Apply the research protocol in POLICY.md before delegating or calling tools. Never substitute web results, Google Trends or a saved keyword sheet for a live Etsy check.
+
 - One coordinator assigns focused research, UX, engineering, independent QA and listing tasks where available. Keep a single source of truth per product in products/<id>/. No simultaneous edits to the same file. Record what ran and what was only planned.
 - Use existing subscriptions and free cloud resources only. Avoid paid trials, metered overages and required local installs. Prefer small diffs, cached non-sensitive findings, targeted tests and reusable modules. Never share credentials across AI accounts.
 - Before coding, compare maintained open-source solutions and native features. Record URL, pinned version or commit, license, commercial and redistribution rights, notices, dependencies and modifications. Reject unclear rights. Preserve license texts when required. Check the original seller design separately.
