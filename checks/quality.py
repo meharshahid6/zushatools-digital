@@ -25,14 +25,15 @@ def holds(version, tabs, seen):
     require(type(seen) is dict, "missing observations")
     for key in ("manual_checks_pending", "preview_tabs", "ai_used_for", "disclosed_for"):
         require(strings(seen.get(key)), key)
-    for key in ("copy_links_promised", "buyer_copy_verified", "notice_verified"):
+    for key in ("preview_verified", "copy_links_promised", "buyer_copy_verified", "notice_verified"):
         require(type(seen.get(key)) is bool, key)
     for key in ("price_cents", "effective_cents"):
         require(type(seen.get(key)) is int, key)
     require(isinstance(seen.get("delivery_version"), str) and seen["delivery_version"].strip(), "delivery_version")
     checks = {
         "VERSION": seen["delivery_version"] != version,
-        "PREVIEW": bool(set(seen["preview_tabs"]) - set(tabs)),
+        "PREVIEW": (not seen["preview_verified"] or bool(tabs and not seen["preview_tabs"])
+                    or bool(set(seen["preview_tabs"]) - set(tabs))),
         "PRICE": not price_ok(seen),
         "AI": bool(set(seen["ai_used_for"]) - set(seen["disclosed_for"])),
         "NOTICE": not seen["notice_verified"],
@@ -43,15 +44,21 @@ def holds(version, tabs, seen):
 
 
 def validate(item):
-    for key in ("candidate", "product", "source", "archive_sha256", "reviewed"):
+    for key in ("candidate", "product", "source", "archive_sha256", "reviewed", "recheck_on"):
         require(isinstance(item.get(key),str) and item[key].strip(),key)
     for key in ("files","notice","tabs","expected_holds"):
         require(strings(item.get(key)),key)
     require(item["files"] and (not item["notice"] or "Notices.txt" in item["files"]), "files")
     require(re.fullmatch("[a-f0-9]{64}",item["archive_sha256"]), "archive_sha256")
     require(re.fullmatch("[a-f0-9]{40}",item["source"]), "source")
-    date.fromisoformat(item["reviewed"])
+    reviewed = date.fromisoformat(item["reviewed"])
+    require(reviewed <= date.today(), "future review date")
+    require(date.fromisoformat(item["recheck_on"]) > reviewed, "invalid follow-up date")
     return holds(item["candidate"],item["tabs"],item.get("observed"))
+
+
+def overdue(item, today):
+    return today >= date.fromisoformat(item["recheck_on"])
 
 
 def archive_errors(path,item):
@@ -88,6 +95,9 @@ def report(product=None, archive=None):
         require(record["product"]==key and issues==record["expected_holds"] and set(issues)<=known,
                 f"{key} unexpected review result {issues}. Review the evidence before updating expected_holds.")
         print(key,record["reviewed"],"candidate",record["candidate"],"• offline review only")
+        if overdue(record, date.today()):
+            print("HOLD • Recheck evidence due", record["recheck_on"])
+            pending=True
         if archive:
             errors=archive_errors(archive,record)
             print("Archive",errors or "matches recorded bytes, contents and notice markers")
