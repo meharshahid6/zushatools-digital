@@ -1,7 +1,7 @@
-ZushaTools annual planner. Python 3 + XlsxWriter 3.3.5.
+ZushaTools • Business Books. Adapted dashboard styles from planner 001.
 KPI box, hidden grid and budget/actual labels adapted from buildDashboard
 https://github.com/muhammad-s44/budget-planner/blob/69729ffce5863f8dd1b1313186eb0d786db26cc9/src/Code.gs
-Reworked as four native Sheets tabs with ledger and payday calculations.
+Updated for transaction and settlement reporting.
 MIT License
 
 Copyright (c) 2026 Haseeb Siddiqui
@@ -23,4 +23,5 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
 

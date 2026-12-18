@@ -1,3 +1,6 @@
+# Product 002 • 18 Dec 2026
+Private working prototype v0.1, gate 1 only. See products/002-small-business/{PRD,RESEARCH,QA}.md. Review demo first. Source build.mjs plus native.mjs. Do not release. Verify manual checks and collect owner feedback. Do not use actual financial data. 001 notes below are historical.
+
 ## 2026-12-15 • V2.3
 Old private Google links updated in place after backup. Never use owner-entered data in mockups. Use the packaged Demo. Build in the product directory with python planner.py and python make_guide.py. Keep example_values.json beside the generator. Run python test_metadata.py. Deliver only Planner.xlsx, Demo.xlsx, Guide.pdf and Notices.txt. Older notes follow.
 
